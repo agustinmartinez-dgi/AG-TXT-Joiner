@@ -4,229 +4,679 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>B2B TXT Joiner Ultra | Unificador de Archivos TXT</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- TIPOGRAFÍAS DE ÉLITE CON CARGA DIRECTA (&display=block) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=block" rel="stylesheet">
+
     <style>
         :root {
-            --bg: #f1f5f9;
-            --card: #ffffff;
-            --dark: #0f172a;
-            --blue: #2563eb;
-            --green: #10b981;
-            --red: #f43f5e;
-            --border: #e2e8f0;
-            --muted: #64748b;
-            --tag-bg: #f8fafc;
+            /* PALETA SWISS LUXURY LIGHT */
+            --bg-base: #f1f5f9;
+            --surface-card: #ffffff;
+            --surface-input: #fafafa;
+            --surface-subtle: #f8fafc;
+            
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --primary-light: #eff6ff;
+            --dark-btn: #0f172a;
+            
+            --accent-emerald: #10b981;
+            --accent-rose: #f43f5e;
+            --accent-cyan: #0284c7;
+            
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            
+            --border-card: rgba(226, 232, 240, 0.9);
+            --border-input: #e2e8f0;
+            --border-focus: #2563eb;
+            
+            --spring-curve: cubic-bezier(0.16, 1, 0.3, 1);
+            --bounce-press: cubic-bezier(0.34, 1.56, 0.64, 1);
         }
 
         * {
             box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
-            background-color: var(--bg);
             margin: 0;
+            padding: 0;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        *::-webkit-scrollbar { display: none; }
+
+        body.preload * {
+            transition: none !important;
+            animation: none !important;
+        }
+
+        .drop-zone::-webkit-scrollbar {
+            display: block;
+            width: 6px;
+        }
+        .drop-zone::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 4px;
+        }
+        .drop-zone::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .drop-zone::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        body { 
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; 
+            background-color: var(--bg-base); 
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.05), transparent 70%),
+                radial-gradient(circle at 100% 100%, rgba(99, 102, 241, 0.04), transparent 50%),
+                radial-gradient(circle at 0% 100%, rgba(2, 132, 199, 0.04), transparent 50%);
+            color: var(--text-primary); 
+            margin: 0; 
+            height: 100vh; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            overflow: hidden; 
+            padding: 24px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* CONTENEDOR AMPLIO Y PROPORCIONADO */
+        .container { 
+            width: 95%; 
+            max-width: 980px; 
+            height: 88vh; 
+            max-height: 680px;
+            min-height: 520px;
+            background: var(--surface-card); 
+            padding: 30px 42px; 
+            border-radius: 24px; 
+            border: 1px solid var(--border-card);
+            box-shadow: 
+                0 1px 3px rgba(0, 0, 0, 0.02),
+                0 20px 45px -12px rgba(15, 23, 42, 0.07),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9); 
+            position: relative; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: space-between;
+        }
+
+        /* HEADER */
+        .header-bar {
+            height: 44px;
             display: flex;
-            justify-content: center;
+            justify-content: space-between;
             align-items: center;
-            height: 100vh;
-            overflow: hidden;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-input);
+            flex-shrink: 0;
         }
 
-        .container {
-            background: var(--card);
-            width: 90%;
-            max-width: 800px;
-            padding: 35px;
-            border-radius: 24px;
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05);
-            border: 1px solid var(--border);
+        .title-group {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            height: 100%;
         }
 
-        .header {
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+            flex-shrink: 0;
+        }
+
+        .title-signature-wrap {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            flex-wrap: nowrap;
+        }
+
+        h1 { 
+            font-size: 19px; 
+            font-weight: 800; 
+            letter-spacing: -0.035em; 
+            color: var(--text-primary); 
+            margin: 0; 
+            line-height: 1;
+        }
+
+        .author-signature {
+            font-family: 'Caveat', cursive;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 0.5px;
+            line-height: 1;
+            opacity: 0.9;
+        }
+
+        .top-right-controls {
             display: flex;
             align-items: center;
             gap: 10px;
-            margin-bottom: 25px;
-            font-size: 18px;
-            font-weight: 800;
-            color: var(--blue);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            flex-wrap: wrap;
         }
 
         .header-sub {
-            font-size: 11px;
+            font-size: 10.5px;
             font-weight: 700;
-            color: var(--muted);
-            background: #f8fafc;
-            padding: 4px 10px;
-            border-radius: 8px;
-            border: 1px solid var(--border);
-            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            background: var(--surface-subtle);
+            padding: 5px 12px;
+            border-radius: 20px;
+            border: 1px solid var(--border-input);
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            line-height: 1;
+        }
+
+        /* SELECTOR IDIOMA BILINGÜE */
+        .lang-switch {
+            display: flex;
+            align-items: center;
+            background: #f1f5f9;
+            border: 1px solid var(--border-input);
+            border-radius: 20px;
+            padding: 2px;
+            cursor: pointer;
+            user-select: none;
+            height: 34px;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: none;
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 10px;
+            font-weight: 800;
+            color: var(--text-muted);
+            transition: all 0.2s var(--spring-curve);
+            pointer-events: none;
+        }
+
+        .lang-btn.active {
+            background: #ffffff;
+            color: var(--primary);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.06);
         }
 
         .label {
-            display: block;
-            font-size: 11px;
-            font-weight: 800;
+            height: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 10.5px;
+            font-weight: 700;
             text-transform: uppercase;
-            color: var(--muted);
-            margin-bottom: 12px;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.06em;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+            flex-shrink: 0;
+            line-height: 24px;
         }
 
-        /* VISUALIZADOR PROFESIONAL */
+        /* CONTROL DE SEPARADOR CON TOOLTIP '?' */
+        .separator-control {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 10px;
+            color: var(--text-muted);
+            text-transform: none;
+            letter-spacing: 0;
+            position: relative;
+        }
+
+        .select-clean {
+            background: var(--surface-subtle);
+            border: 1px solid var(--border-input);
+            border-radius: 6px;
+            padding: 4px 8px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text-primary);
+            outline: none;
+            cursor: pointer;
+        }
+
+        /* BOTONCITO INFO '?' INDEPENDIENTE */
+        .info-trigger-sep {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--surface-subtle);
+            border: 1px solid var(--border-input);
+            color: var(--text-secondary);
+            font-size: 9.5px;
+            font-weight: 800;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: help;
+            transition: all 0.15s ease;
+            position: relative;
+            user-select: none;
+        }
+
+        .info-trigger-sep:hover {
+            background: #ffffff;
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* TOOLTIP FLOTANTE */
+        .tooltip-sep {
+            position: absolute;
+            bottom: calc(100% + 8px);
+            right: 0;
+            width: 250px;
+            background: var(--dark-btn);
+            color: #ffffff;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 10.5px;
+            font-weight: 500;
+            line-height: 1.45;
+            visibility: hidden;
+            opacity: 0;
+            transition: all 0.2s var(--spring-curve);
+            z-index: 100;
+            text-transform: none;
+            pointer-events: none;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            text-align: left;
+        }
+
+        .info-trigger-sep:hover .tooltip-sep {
+            visibility: visible;
+            opacity: 1;
+            transform: translateY(-2px);
+        }
+
+        /* ZONA DE ARRASTRE */
         .drop-zone {
             width: 100%;
+            flex: 1;
             min-height: 160px;
             border-radius: 16px;
-            border: 2px dashed var(--border);
-            background: #ffffff;
+            border: 2px dashed var(--border-input);
+            background: var(--surface-input);
             display: flex;
             flex-wrap: wrap;
             align-content: flex-start;
             gap: 8px;
-            padding: 15px;
+            padding: 16px;
             cursor: pointer;
-            transition: all 0.2s ease;
-            box-sizing: border-box;
-            max-height: 220px;
+            transition: border-color 0.2s ease, background 0.2s ease;
             overflow-y: auto;
+            margin: 6px 0;
         }
 
         .drop-zone:hover, .drop-zone.drag-active {
-            border-color: var(--blue);
-            background: #f8faff;
+            border-color: var(--primary);
+            background: var(--primary-light);
         }
 
-        /* Estilo de los archivos (Etiquetas) */
+        /* ETIQUETAS DE ARCHIVO */
         .file-tag {
-            background: var(--tag-bg);
-            border: 1px solid var(--border);
+            background: #ffffff;
+            border: 1px solid var(--border-input);
             padding: 6px 12px;
-            border-radius: 8px;
-            font-size: 12px;
+            border-radius: 10px;
+            font-size: 11px;
             font-weight: 600;
-            color: var(--dark);
-            display: flex;
+            color: var(--text-primary);
+            display: inline-flex;
             align-items: center;
-            gap: 6px;
-            animation: fadeIn 0.25s ease;
+            gap: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+            user-select: none;
         }
 
-        .file-tag::before {
-            content: "📄";
-            font-size: 10px;
+        .file-tag span.tag-size {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 9.5px;
+            color: var(--text-muted);
+            background: var(--surface-subtle);
+            padding: 2px 6px;
+            border-radius: 6px;
         }
 
-        .placeholder-text {
+        .placeholder-box {
             width: 100%;
-            text-align: center;
-            color: #94a3b8;
-            font-size: 13px;
-            margin-top: 50px;
-            font-weight: 600;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            gap: 8px;
+            user-select: none;
         }
 
+        .placeholder-box p {
+            font-size: 12.5px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        /* BOTONERA SÓLIDA */
         .button-row {
             display: grid;
             grid-template-columns: 1.4fr 1fr 1fr;
-            gap: 12px;
-            margin-top: 25px;
-            margin-bottom: 30px;
+            gap: 14px;
+            height: 48px;
+            margin-top: 10px;
+            margin-bottom: 12px;
+            flex-shrink: 0;
         }
 
         .btn {
-            padding: 16px;
-            border: none;
+            height: 48px;
+            padding: 0 16px;
+            border: 1px solid transparent;
             border-radius: 12px;
-            color: white;
+            font-family: 'Plus Jakarta Sans', sans-serif;
             font-size: 11.5px;
             font-weight: 800;
+            letter-spacing: 0.04em;
             cursor: pointer;
             text-transform: uppercase;
-            transition: all 0.2s ease;
+            transition: filter 0.15s ease, background 0.15s ease;
             display: flex;
             align-items: center;
             justify-content: center;
-            letter-spacing: 0.5px;
+            gap: 8px;
+            user-select: none;
+            line-height: 1;
         }
 
-        .btn:active { transform: scale(0.98); }
+        .btn:hover { filter: brightness(1.06); }
+        .btn:active { filter: brightness(0.94); }
 
-        .btn-dark { background: var(--dark); }
-        .btn-blue { background: var(--blue); animation: fadeIn 0.3s ease; }
-        .btn-reset { background: #f1f5f9; color: var(--muted); }
+        .btn-dark {
+            background: var(--dark-btn);
+            color: #ffffff;
+        }
 
-        .btn-dark:hover { opacity: 0.92; }
-        .btn-blue:hover { opacity: 0.92; }
-        .btn-reset:hover { background: #e2e8f0; color: var(--dark); }
+        .btn-blue {
+            background: var(--primary);
+            color: #ffffff;
+        }
 
-        /* FOOTER */
-        .footer {
+        .btn-reset {
+            background: var(--surface-subtle);
+            color: var(--text-secondary);
+            border-color: var(--border-input) !important;
+        }
+
+        .btn-reset:hover {
+            background: #e2e8f0;
+            color: var(--text-primary);
+        }
+
+        /* FOOTER MÉTRICAS */
+        .stats-footer {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            padding-top: 10px;
+            border-top: 1px solid var(--border-input);
+            flex-shrink: 0;
+        }
+
+        .stat-card {
+            background: var(--surface-subtle);
+            border: 1px solid var(--border-input);
+            border-radius: 12px;
+            padding: 8px 6px;
             text-align: center;
-            border-top: 1px solid var(--border);
-            padding-top: 20px;
         }
 
-        .footer h2 {
-            margin: 0;
-            font-size: 42px;
-            font-weight: 900;
-            color: var(--dark);
-            letter-spacing: -1px;
-        }
-
-        .footer p {
-            margin: 2px 0 0;
-            font-size: 10px;
+        .stat-val {
+            display: block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 20px;
             font-weight: 800;
-            color: var(--muted);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+            line-height: 1.1;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(4px); }
-            to { opacity: 1; transform: translateY(0); }
+        .stat-lab {
+            font-size: 9px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-top: 2px;
+            line-height: 1;
         }
 
         #file-input { display: none; }
     </style>
 </head>
-<body>
+<body class="preload">
 
 <div class="container">
-    <div class="header">
-        <span>🚀 B2B TXT Joiner Ultra</span>
-        <span class="header-sub">Unificador de Archivos TXT</span>
+    
+    <!-- HEADER -->
+    <div class="header-bar">
+        <div class="title-group">
+            <div class="logo-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="12" y1="18" x2="12" y2="12"/>
+                    <line x1="9" y1="15" x2="15" y2="15"/>
+                </svg>
+            </div>
+            <div class="title-signature-wrap">
+                <h1 id="title">B2B TXT Joiner Ultra</h1>
+                <span class="author-signature">by agustinmartinez-dgi</span>
+            </div>
+        </div>
+
+        <div class="top-right-controls">
+            <div class="header-sub" id="lblSub">Unificador de Archivos TXT</div>
+            <div class="lang-switch" id="langToggle" onclick="toggleLang()">
+                <button class="lang-btn" id="btn-en">EN</button>
+                <button class="lang-btn active" id="btn-es">ES</button>
+            </div>
+        </div>
     </div>
 
-    <div class="label">Cola de archivos para unificar:</div>
+    <!-- COLA DE ARCHIVOS & SELECTOR DE SEPARADOR CON TOOLTIP '?' -->
+    <div class="label">
+        <span id="lblQueue">Cola de archivos para unificar</span>
+        
+        <div class="separator-control">
+            <span id="lblSepTitle">Separador:</span>
+            <select id="sepOption" class="select-clean">
+                <option value="double" id="optDbl">Doble Salto (\n\n)</option>
+                <option value="single" id="optSgl">Salto Simple (\n)</option>
+                <option value="none" id="optNon">Continuo (Sin espacio)</option>
+            </select>
+            
+            <div class="info-trigger-sep">?
+                <div class="tooltip-sep" id="tipSep">
+                    Elige cómo unir los archivos: Doble salto para separar documentos por párrafos, Salto simple para listas renglón a renglón, o Continuo sin espacios adicionales.
+                </div>
+            </div>
+        </div>
+    </div>
     
     <div class="drop-zone" onclick="document.getElementById('file-input').click()" id="visualizer">
-        <div class="placeholder-text" id="p-text">Arrastrá o hacé clic para cargar tus archivos .txt</div>
+        <div class="placeholder-box" id="placeholder">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="1.8">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            <p id="lblDropPrompt">Arrastrá aquí tus archivos .txt o hacé clic para explorar</p>
+        </div>
     </div>
     
     <input type="file" id="file-input" multiple accept=".txt" onchange="updateUI(this.files)">
 
+    <!-- BOTONERA -->
     <div class="button-row">
-        <button class="btn btn-dark" id="btn-process" onclick="process()">Unir Archivos</button>
-        <button class="btn btn-blue" id="dlBtn" style="display:none;" onclick="download()">Descargar .TXT</button>
-        <button class="btn btn-reset" onclick="resetAll()">Limpiar</button>
+        <button class="btn btn-dark" id="btn-process" onclick="process()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+                <polyline points="2 17 12 22 22 17"/>
+                <polyline points="2 12 12 17 22 12"/>
+            </svg>
+            <span id="btn-process-text">Unir Archivos</span>
+        </button>
+        
+        <button class="btn btn-blue" id="dlBtn" style="display:none;" onclick="download()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span id="btn-dl-text">Descargar .TXT</span>
+        </button>
+        
+        <button class="btn btn-reset" onclick="resetAll()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            <span id="btn-reset-text">Limpiar</span>
+        </button>
     </div>
 
-    <div class="footer">
-        <h2 id="count">0</h2>
-        <p>Lotes detectados en cola</p>
+    <!-- FOOTER MÉTRICAS -->
+    <div class="stats-footer">
+        <div class="stat-card">
+            <span id="st-files" class="stat-val">0</span>
+            <span class="stat-lab" id="lblStatFiles">Archivos en Cola</span>
+        </div>
+        <div class="stat-card">
+            <span id="st-size" class="stat-val" style="color:var(--accent-cyan);">0 KB</span>
+            <span class="stat-lab" id="lblStatSize">Peso Total</span>
+        </div>
+        <div class="stat-card">
+            <span id="st-lines" class="stat-val" style="color:var(--accent-emerald);">0</span>
+            <span class="stat-lab" id="lblStatLines">Líneas Estimadas</span>
+        </div>
+        <div class="stat-card">
+            <span id="st-status" class="stat-val" style="color:var(--text-primary); font-size:15px; line-height:22px;">Listo</span>
+            <span class="stat-lab" id="lblStatStatus">Estado Motor</span>
+        </div>
     </div>
+
 </div>
 
 <script>
+    if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        setTimeout(() => {
+            document.body.classList.remove('preload');
+        }, 50);
+    });
+
+    let currentLang = 'es';
     let filesArr = [];
     let finalOutput = "";
+
+    const i18n = {
+        es: {
+            title: "B2B TXT Joiner Ultra",
+            sub: "Unificador de Archivos TXT",
+            queue: "Cola de archivos para unificar",
+            sepTitle: "Separador:",
+            optDbl: "Doble Salto (\\n\\n)",
+            optSgl: "Salto Simple (\\n)",
+            optNon: "Continuo (Sin espacio)",
+            tipSep: "Elige cómo unir los archivos: Doble salto para separar documentos por párrafos, Salto simple para listas renglón a renglón, o Continuo sin espacios adicionales.",
+            dropPrompt: "Arrastrá aquí tus archivos .txt o hacé clic para explorar",
+            btnProcess: "Unir Archivos",
+            btnProcessLoading: "Uniendo...",
+            btnProcessDone: "✓ ¡Unificado!",
+            btnProcessErr: "⚠️ Cargá archivos",
+            btnDl: "Descargar .TXT",
+            btnDlDone: "✓ ¡Descargado!",
+            btnReset: "Limpiar",
+            statFiles: "Archivos en Cola",
+            statSize: "Peso Total",
+            statLines: "Líneas Estimadas",
+            statStatus: "Estado Motor",
+            stReady: "Listo",
+            stLoaded: "Cargado",
+            stDone: "Completado"
+        },
+        en: {
+            title: "B2B TXT Joiner Ultra",
+            sub: "TXT Files Joiner Engine",
+            queue: "File queue to merge",
+            sepTitle: "Separator:",
+            optDbl: "Double Break (\\n\\n)",
+            optSgl: "Single Break (\\n)",
+            optNon: "Continuous (No space)",
+            tipSep: "Choose how files merge: Double break to separate by paragraphs, Single break for line-by-line lists, or Continuous with no extra spaces.",
+            dropPrompt: "Drag & drop your .txt files here or click to browse",
+            btnProcess: "Merge Files",
+            btnProcessLoading: "Merging...",
+            btnProcessDone: "✓ Merged!",
+            btnProcessErr: "⚠️ Load files first",
+            btnDl: "Download .TXT",
+            btnDlDone: "✓ Downloaded!",
+            btnReset: "Clear",
+            statFiles: "Files in Queue",
+            statSize: "Total Size",
+            statLines: "Estimated Lines",
+            statStatus: "Engine Status",
+            stReady: "Ready",
+            stLoaded: "Loaded",
+            stDone: "Completed"
+        }
+    };
+
+    function toggleLang() {
+        currentLang = (currentLang === 'es') ? 'en' : 'es';
+        document.getElementById('btn-es').classList.toggle('active', currentLang === 'es');
+        document.getElementById('btn-en').classList.toggle('active', currentLang === 'en');
+
+        const d = i18n[currentLang];
+        document.getElementById('title').innerText = d.title;
+        document.getElementById('lblSub').innerText = d.sub;
+        document.getElementById('lblQueue').innerText = d.queue;
+        document.getElementById('lblSepTitle').innerText = d.sepTitle;
+        document.getElementById('optDbl').innerText = d.optDbl;
+        document.getElementById('optSgl').innerText = d.optSgl;
+        document.getElementById('optNon').innerText = d.optNon;
+        document.getElementById('tipSep').innerText = d.tipSep;
+        if (filesArr.length === 0) document.getElementById('lblDropPrompt').innerText = d.dropPrompt;
+        document.getElementById('btn-process-text').innerText = d.btnProcess;
+        document.getElementById('btn-dl-text').innerText = d.btnDl;
+        document.getElementById('btn-reset-text').innerText = d.btnReset;
+        document.getElementById('lblStatFiles').innerText = d.statFiles;
+        document.getElementById('lblStatSize').innerText = d.statSize;
+        document.getElementById('lblStatLines').innerText = d.statLines;
+        document.getElementById('lblStatStatus').innerText = d.statStatus;
+        
+        const statusEl = document.getElementById('st-status');
+        if (finalOutput) statusEl.innerText = d.stDone;
+        else if (filesArr.length > 0) statusEl.innerText = d.stLoaded;
+        else statusEl.innerText = d.stReady;
+    }
+
     const dropZone = document.getElementById('visualizer');
 
     // Drag and drop nativo
@@ -243,70 +693,99 @@
         }
     });
 
+    function formatBytes(bytes) {
+        if (bytes === 0) return '0 KB';
+        const k = 1024;
+        const i = Math.floor(Math.log(bytes) / Math.log(k));
+        return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + ['B', 'KB', 'MB', 'GB'][i];
+    }
+
     function updateUI(files) {
         filesArr = Array.from(files).filter(f => f.name.toLowerCase().endsWith('.txt'));
         filesArr.sort((a, b) => a.name.localeCompare(b.name, undefined, {numeric: true}));
         
         const visualizer = document.getElementById('visualizer');
-        const count = document.getElementById('count');
-        
         visualizer.innerHTML = "";
-        count.innerText = filesArr.length;
-
+        
+        let totalBytes = 0;
         filesArr.forEach(file => {
+            totalBytes += file.size;
             const tag = document.createElement('div');
             tag.className = 'file-tag';
-            tag.innerText = file.name;
+            tag.innerHTML = `
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <span>${file.name}</span>
+                <span class="tag-size">${(file.size / 1024).toFixed(1)} KB</span>
+            `;
             visualizer.appendChild(tag);
         });
 
+        document.getElementById('st-files').innerText = filesArr.length;
+        document.getElementById('st-size').innerText = formatBytes(totalBytes);
+        document.getElementById('st-status').innerText = filesArr.length > 0 ? i18n[currentLang].stLoaded : i18n[currentLang].stReady;
+
         if (filesArr.length === 0) {
-            visualizer.innerHTML = '<div class="placeholder-text">Arrastrá o hacé clic para cargar tus archivos .txt</div>';
+            visualizer.innerHTML = `
+                <div class="placeholder-box" id="placeholder">
+                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                    <p id="lblDropPrompt">${i18n[currentLang].dropPrompt}</p>
+                </div>
+            `;
         }
     }
 
     async function process() {
         const btn = document.getElementById('btn-process');
+        const btnText = document.getElementById('btn-process-text');
 
-        // Aviso visual suave sin cartel emergente
         if (filesArr.length === 0) {
-            const originalText = btn.innerText;
-            btn.innerText = "⚠️ Cargá archivos primero";
-            btn.style.background = "var(--red)";
+            btnText.innerText = i18n[currentLang].btnProcessErr;
+            btn.style.background = "var(--accent-rose)";
             setTimeout(() => {
-                btn.innerText = originalText;
-                btn.style.background = "var(--dark)";
-            }, 1400);
+                btnText.innerText = i18n[currentLang].btnProcess;
+                btn.style.background = "var(--dark-btn)";
+            }, 1200);
             return;
         }
 
-        btn.innerText = "Uniendo...";
+        btnText.innerText = i18n[currentLang].btnProcessLoading;
         finalOutput = "";
         
-        for (const f of filesArr) {
-            const t = await f.text();
-            finalOutput += t.trim() + "\n\n";
+        const sepType = document.getElementById('sepOption').value;
+        const separator = sepType === 'double' ? '\n\n' : (sepType === 'single' ? '\n' : '');
+
+        for (let i = 0; i < filesArr.length; i++) {
+            const t = await filesArr[i].text();
+            finalOutput += t.trim() + (i === filesArr.length - 1 ? '' : separator);
         }
         
-        // Habilitar descarga y feedback visual elegante
         document.getElementById('dlBtn').style.display = "flex";
-        btn.innerText = "✓ ¡Unificado!";
-        btn.style.background = "var(--green)";
+        btnText.innerText = i18n[currentLang].btnProcessDone;
+        btn.style.background = "var(--accent-emerald)";
         
+        const totalLines = finalOutput ? finalOutput.split('\n').length : 0;
+        document.getElementById('st-lines').innerText = totalLines.toLocaleString();
+        document.getElementById('st-status').innerText = i18n[currentLang].stDone;
+
         setTimeout(() => {
-            btn.innerText = "Unir Archivos";
-            btn.style.background = "var(--dark)";
-        }, 1800);
+            btnText.innerText = i18n[currentLang].btnProcess;
+            btn.style.background = "var(--dark-btn)";
+        }, 1500);
     }
 
     function download() {
         if (!finalOutput.trim()) return;
+        
         const blob = new Blob([finalOutput], { type: 'text/plain;charset=utf-8' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
         a.download = "B2B_MASTER_UNIFICADO.txt";
         a.click();
         URL.revokeObjectURL(a.href);
+
+        const dlText = document.getElementById('btn-dl-text');
+        dlText.innerText = i18n[currentLang].btnDlDone;
+        setTimeout(() => { dlText.innerText = i18n[currentLang].btnDl; }, 1400);
     }
 
     function resetAll() {
@@ -314,8 +793,16 @@
         finalOutput = "";
         document.getElementById('file-input').value = "";
         document.getElementById('dlBtn').style.display = "none";
-        document.getElementById('count').innerText = "0";
-        document.getElementById('visualizer').innerHTML = '<div class="placeholder-text">Arrastrá o hacé clic para cargar tus archivos .txt</div>';
+        document.getElementById('st-files').innerText = "0";
+        document.getElementById('st-size').innerText = "0 KB";
+        document.getElementById('st-lines').innerText = "0";
+        document.getElementById('st-status').innerText = i18n[currentLang].stReady;
+        document.getElementById('visualizer').innerHTML = `
+            <div class="placeholder-box" id="placeholder">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                <p id="lblDropPrompt">${i18n[currentLang].dropPrompt}</p>
+            </div>
+        `;
     }
 </script>
 
